@@ -12,6 +12,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { cn } from "@/lib/utils";
 import { toast } from "@/hooks/use-toast";
+import { useSEO } from "@/hooks/use-seo";
 
 const packages = [
   { id: "basic", name: "Basic Package", price: 899, features: ["Accommodation", "Breakfast", "Local Transport"] },
@@ -20,6 +21,13 @@ const packages = [
 ];
 
 const BookTour = () => {
+  useSEO({
+    title: "Book Your Tour | Let's Go Berhampore",
+    description:
+      "Book your tour package with Let's Go, a trusted tour operator in Berhampore. Choose dates, travellers and package tier for your trip from Murshidabad.",
+    noindex: true,
+  });
+
   const { id } = useParams();
   const navigate = useNavigate();
   const [startDate, setStartDate] = useState<Date>();

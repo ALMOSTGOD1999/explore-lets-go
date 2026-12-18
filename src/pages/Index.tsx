@@ -5,8 +5,16 @@ import Features from "@/components/Features";
 import Footer from "@/components/Footer";
 import IntroAnimation from "@/components/IntroAnimation";
 import Chatbot from "@/components/Chatbot";
+import { useSEO } from "@/hooks/use-seo";
 
 const Index = () => {
+  useSEO({
+    title: "Best Tour Operator in Berhampore | Premium Travel Agency in Murshidabad | Let's Go",
+    description:
+      "Let's Go is the best tour operator in Berhampore, Murshidabad. Premium travel agency offering domestic & international tour packages from Berhampore, Lalbag, Murshidabad, Malda, and Nadia. Book your dream vacation today!",
+    path: "/",
+  });
+
   const [showIntro, setShowIntro] = useState(true);
   const [hasSeenIntro, setHasSeenIntro] = useState(false);
   const [isInitialLoad, setIsInitialLoad] = useState(true);

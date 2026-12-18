@@ -43,7 +43,17 @@ const tours = [
   },
 ];
 
+import Footer from "@/components/Footer";
+import { useSEO } from "@/hooks/use-seo";
+
 const Tours = () => {
+  useSEO({
+    title: "Tour Packages from Berhampore | Domestic & International Tours | Let's Go",
+    description:
+      "Explore the best tour packages from Berhampore with Let's Go, a premium tour operator in Murshidabad. Domestic and international tours to Darjeeling, Sikkim, Kerala, Kashmir, Thailand and more.",
+    path: "/tours",
+  });
+
   const navigate = useNavigate();
   const parallaxOffset = useParallax(0.3);
   

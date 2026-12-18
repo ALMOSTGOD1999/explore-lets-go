@@ -6,8 +6,16 @@ import { useToast } from "@/hooks/use-toast";
 import { useParallax } from "@/hooks/use-parallax";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import { useSEO } from "@/hooks/use-seo";
 
 const Contact = () => {
+  useSEO({
+    title: "Contact Let's Go | Tour Operator in Berhampore",
+    description:
+      "Get in touch with Let's Go, your trusted tour operator in Berhampore. Contact our travel agency in Murshidabad for tour packages, bookings and travel enquiries.",
+    path: "/contact",
+  });
+
   const { toast } = useToast();
   const parallaxOffset = useParallax(0.3);
 

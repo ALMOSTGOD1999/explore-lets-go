@@ -3,8 +3,16 @@ import { Button } from "@/components/ui/button";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { useParallax } from "@/hooks/use-parallax";
+import { useSEO } from "@/hooks/use-seo";
 
 const About = () => {
+  useSEO({
+    title: "About Let's Go | Travel Agency in Berhampore, Murshidabad",
+    description:
+      "Learn about Let's Go, a leading tour operator and travel agency in Berhampore, Murshidabad. Serving travellers across Malda, Nadia and Lalbag with curated tour packages since day one.",
+    path: "/about",
+  });
+
   const parallaxOffset = useParallax(0.3);
   const highlights = [
     "Over 10 years of travel expertise",

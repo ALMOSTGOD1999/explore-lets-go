@@ -10,8 +10,16 @@ import { Briefcase, MapPin, Clock, Users, Globe, Heart, Upload } from "lucide-re
 import { useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
+import { useSEO } from "@/hooks/use-seo";
 
 const Careers = () => {
+  useSEO({
+    title: "Careers at Let's Go | Travel & Tourism Jobs in Berhampore",
+    description:
+      "Join Let's Go, a growing travel agency in Berhampore. Explore careers in tourism, tour operations and customer support across Murshidabad, West Bengal.",
+    path: "/careers",
+  });
+
   const [open, setOpen] = useState(false);
   const [selectedPosition, setSelectedPosition] = useState<string | null>(null);
   const [uploading, setUploading] = useState(false);

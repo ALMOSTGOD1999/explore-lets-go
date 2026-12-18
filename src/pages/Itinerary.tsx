@@ -6,6 +6,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { toast } from "@/hooks/use-toast";
+import { useSEO } from "@/hooks/use-seo";
 
 const destinations = [
   {
@@ -78,6 +79,13 @@ const destinations = [
 ];
 
 const Itinerary = () => {
+  useSEO({
+    title: "Tour Itinerary | Let's Go",
+    description:
+      "View and download detailed tour itineraries for destinations across India, curated by Let's Go travel agency in Berhampore.",
+    noindex: true,
+  });
+
   const handleDownload = (destination: string) => {
     toast({
       title: "Downloading Itinerary",

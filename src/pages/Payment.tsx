@@ -10,8 +10,15 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { toast } from "@/hooks/use-toast";
 import { format } from "date-fns";
+import { useSEO } from "@/hooks/use-seo";
 
 const Payment = () => {
+  useSEO({
+    title: "Secure Payment | Let's Go",
+    description: "Complete your booking payment securely with Let's Go.",
+    noindex: true,
+  });
+
   const location = useLocation();
   const navigate = useNavigate();
   const bookingData = location.state;

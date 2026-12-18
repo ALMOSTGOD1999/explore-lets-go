@@ -44,6 +44,13 @@ const destinations = [
 ];
 
 const Destinations = () => {
+  useSEO({
+    title: "Tourist Destinations - Berhampore, Murshidabad, Malda & Nadia | Let's Go",
+    description:
+      "Discover top tourist destinations near Berhampore, Murshidabad, Malda and Nadia. Plan your next holiday with Let's Go, the trusted travel agency in Berhampore, West Bengal.",
+    path: "/destinations",
+  });
+
   const parallaxOffset = useParallax(0.3);
   
   return (

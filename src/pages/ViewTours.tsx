@@ -8,6 +8,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { useNavigate } from "react-router-dom";
+import { useSEO } from "@/hooks/use-seo";
 
 const allTours = [
   {
@@ -117,6 +118,13 @@ const allTours = [
 ];
 
 const ViewTours = () => {
+  useSEO({
+    title: "View Tour Packages & Itineraries | Let's Go Berhampore",
+    description:
+      "Browse domestic and international tour packages from Let's Go, a tour operator in Berhampore. Adventure, honeymoon, family and luxury tours from Murshidabad, Malda and Nadia.",
+    path: "/view-tours",
+  });
+
   const navigate = useNavigate();
   const [selectedCategory, setSelectedCategory] = useState("all");
   const parallaxOffset = useParallax(0.4);
