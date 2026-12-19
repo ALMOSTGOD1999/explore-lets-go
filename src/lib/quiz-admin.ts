@@ -25,7 +25,7 @@ const SIGNED_URL_TTL_SECONDS = 3600;
  * happens here — the browser only ever receives the rows shown in the table.
  *
  * Access is gated by QUIZ_ADMIN_KEY (set it in .env for local dev, or as a
- * Lovable secret on deployments). Without a configured, matching key the
+ * environment secret on deployments). Without a configured, matching key the
  * handler refuses to query at all.
  */
 export const getQuizEntries = createServerFn({ method: "POST" })
@@ -34,7 +34,7 @@ export const getQuizEntries = createServerFn({ method: "POST" })
     const adminKey = process.env.QUIZ_ADMIN_KEY;
     if (!adminKey) {
       throw new Error(
-        "Quiz admin access is not configured. Set QUIZ_ADMIN_KEY in .env (local dev) or as a Lovable secret (deployed), then reopen this page with ?key=YOUR_KEY.",
+        "Quiz admin access is not configured. Set QUIZ_ADMIN_KEY in .env (local dev) or as an environment secret (deployed), then reopen this page with ?key=YOUR_KEY.",
       );
     }
     if (!data.key || data.key !== adminKey) {
