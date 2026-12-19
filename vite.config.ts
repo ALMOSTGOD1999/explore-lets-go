@@ -7,7 +7,7 @@ import { nitro } from "nitro/vite";
 
 // Direct plugin composition:
 //   tanstackStart + viteReact + tailwindcss + tsConfigPaths + nitro (build-only,
-//   cloudflare-module default target), VITE_* env injection, @ path alias, dedupe.
+//   cloudflare-module default target; VERCEL=1 -> vercel), VITE_* env injection, @ path alias, dedupe.
 // Never set ssr.external or resolve.external: the Worker has no runtime module
 // resolution, so the build fails. Never add compression (compressPublicAssets,
 // vite-plugin-compression): hosting already compresses at the edge.
@@ -33,7 +33,8 @@ export default defineConfig(({ command, mode }) => {
     }),
   ];
   if (command === "build") {
-    plugins.push(nitro({ defaultPreset: "cloudflare-module" }));
+    // Vercel sets VERCEL=1 and consumes .vercel/output (Build Output API); other targets keep Cloudflare.
+    plugins.push(nitro({ defaultPreset: process.env.VERCEL ? "vercel" : "cloudflare-module" }));
   }
   plugins.push(viteReact());
 
