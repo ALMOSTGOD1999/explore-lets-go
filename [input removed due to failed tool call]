@@ -1,0 +1,171 @@
+import { Link } from "@tanstack/react-router";
+import logo from "@/assets/lets-go-logo.jpg";
+
+const SERVICE_AREAS = ["Berhampore", "Murshidabad", "Lalbag", "Malda", "Nadia"];
+
+const PHOTO_CREDITS = [
+  {
+    name: "Syed Sajidul Islam",
+    file: "https://commons.wikimedia.org/wiki/File:Darjeeling_Himalayan_Railway,toy_train_(1).jpg",
+  },
+  {
+    name: "Yoghya / UnpetitproleX",
+    file: "https://commons.wikimedia.org/wiki/File:Gurudongmar_Lake_Sikkim,_India_(edit).jpg",
+  },
+  {
+    name: "Suhail Skindar Sofi",
+    file: "https://commons.wikimedia.org/wiki/File:Dal_Lake_Hazratbal_Srinagar.jpg",
+  },
+];
+
+export function Footer() {
+  return (
+    <footer id="contact" className="scroll-mt-24 bg-primary text-primary-foreground">
+      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 md:grid-cols-3">
+        <div>
+          <img
+            src={logo}
+            alt="Let's Go Tour & Travel"
+            className="h-12 w-auto rounded-md bg-white p-1"
+          />
+          <p className="mt-4 text-sm leading-relaxed text-primary-foreground/80">
+            The pioneer and largest international as well as domestic tour
+            operator in North-Central Bengal since 2009. Ministry of Tourism,
+            Government of India recognised.
+          </p>
+        </div>
+
+        <div>
+          <h3 className="text-xs font-semibold uppercase tracking-[0.18em] text-primary-foreground/70">
+            Explore
+          </h3>
+          <ul className="mt-4 space-y-2.5 text-sm">
+            <li>
+              <Link to="/tours" className="transition hover:underline">
+                Tours
+              </Link>
+            </li>
+            <li>
+              <Link to="/destinations" className="transition hover:underline">
+                Destinations
+              </Link>
+            </li>
+            <li>
+              <Link to="/about" className="transition hover:underline">
+                About us
+              </Link>
+            </li>
+            <li>
+              <Link to="/contact" className="transition hover:underline">
+                Contact
+              </Link>
+            </li>
+            <li>
+              <Link to="/book" className="transition hover:underline">
+                Book a tour
+              </Link>
+            </li>
+            <li>
+              <a href="/#quiz" className="transition hover:underline">
+                Travel quiz
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://www.facebook.com/letsgotourandtravel1/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="transition hover:underline"
+              >
+                Facebook
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://www.exploreletsgo.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="transition hover:underline"
+              >
+                exploreletsgo.com
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 className="text-xs font-semibold uppercase tracking-[0.18em] text-primary-foreground/70">
+            Service areas
+          </h3>
+          <div className="mt-4 flex flex-wrap gap-2">
+            {SERVICE_AREAS.map((area) => (
+              <span
+                key={area}
+                className="rounded-full border border-white/25 bg-white/10 px-3 py-1 text-xs font-medium"
+              >
+                {area}
+              </span>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <div className="border-t border-white/15">
+        <div className="mx-auto max-w-6xl space-y-2 px-4 py-5 text-xs leading-relaxed text-primary-foreground/70">
+          <p>
+            &copy; {new Date().getFullYear()} Let&rsquo;s Go Tour &amp; Travel.
+            All rights reserved.
+          </p>
+          <p>
+            Destination photos: Darjeeling —{" "}
+            <a
+              href={PHOTO_CREDITS[0].file}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline underline-offset-2"
+            >
+              {PHOTO_CREDITS[0].name}
+            </a>
+            ; Sikkim —{" "}
+            <a
+              href={PHOTO_CREDITS[1].file}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline underline-offset-2"
+            >
+              {PHOTO_CREDITS[1].name}
+            </a>
+            ; Kashmir —{" "}
+            <a
+              href={PHOTO_CREDITS[2].file}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline underline-offset-2"
+            >
+              {PHOTO_CREDITS[2].name}
+            </a>
+            .{" "}
+            <a
+              href="https://creativecommons.org/licenses/by-sa/4.0/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline underline-offset-2"
+            >
+              CC BY-SA 4.0
+            </a>{" "}
+            via{" "}
+            <a
+              href="https://commons.wikimedia.org/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline underline-offset-2"
+            >
+              Wikimedia Commons
+            </a>
+            .
+          </p>
+        </div>
+      </div>
+    </footer>
+  );
+}
